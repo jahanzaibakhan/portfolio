@@ -1,0 +1,21 @@
+<section class="section about" id="about">
+  <div class="container">
+    <div class="section__header reveal">
+      <h2 class="section__title">About</h2>
+      <div class="section__line"></div>
+    </div>
+    <div class="about__grid reveal">
+      <div class="about__photo-wrap">
+        <div class="about__photo">
+          <img src="/assets/profile.jpeg" alt="<%= content.site.name %>" width="320" height="320" loading="lazy" onerror="this.parentElement.classList.add('about__photo--placeholder')">
+          <span class="about__photo-fallback" aria-hidden="true">JK</span>
+        </div>
+      </div>
+      <div class="about__text">
+        <% content.about.paragraphs.forEach(function (paragraph) { %>
+          <p><%= paragraph %></p>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</section>

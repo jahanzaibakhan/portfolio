@@ -1,0 +1,101 @@
+<%- include('partials/head', { pageTitle: 'Résumé | ' + content.site.name, bodyClass: 'page-resume' }) %>
+  <%- include('partials/header') %>
+  <main class="resume-page">
+    <article class="resume-doc container reveal">
+      <header class="resume-doc__header">
+        <p class="resume-doc__label">résumé/</p>
+        <h1><%= content.site.name %></h1>
+        <ul class="resume-doc__meta">
+          <li><strong><%= content.resume.headline %></strong></li>
+          <li><strong>Location:</strong> <%= content.resume.location %></li>
+          <li><strong>Email:</strong> <a href="<%= content.contact.email %>"><%= content.contact.emailDisplay %></a></li>
+          <li><strong>LinkedIn:</strong> <a href="<%= content.contact.linkedin %>" target="_blank" rel="noopener noreferrer">linkedin.com/in/jahanzaib-khan-2b03944b</a></li>
+          <li><strong>WhatsApp:</strong> <a href="<%= content.contact.whatsapp %>" target="_blank" rel="noopener noreferrer">+92 333 9232822</a></li>
+        </ul>
+        <div class="resume-doc__actions">
+          <a class="btn btn--primary" href="<%= content.site.cvPath %>" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PDF
+          </a>
+          <a class="btn btn--ghost" href="/#contact">Contact Me</a>
+        </div>
+      </header>
+
+      <hr class="resume-doc__rule">
+
+      <section class="resume-doc__section">
+        <h2>Summary</h2>
+        <% content.resume.summary.forEach(function (paragraph) { %>
+          <p><%= paragraph %></p>
+        <% }); %>
+      </section>
+
+      <hr class="resume-doc__rule">
+
+      <section class="resume-doc__section">
+        <h2>Technical Skills</h2>
+        <% content.resume.skills.forEach(function (group) { %>
+          <p><strong><%= group.label %>:</strong> <%= group.items %></p>
+        <% }); %>
+      </section>
+
+      <hr class="resume-doc__rule">
+
+      <section class="resume-doc__section">
+        <h2>Professional Experience</h2>
+        <% content.resume.experience.forEach(function (job) { %>
+          <div class="resume-job reveal-stagger">
+            <h3><strong><%= job.company %></strong></h3>
+            <% job.roles.forEach(function (role) { %>
+              <div class="resume-role">
+                <h4><strong><%= role.title %></strong></h4>
+                <p class="resume-role__meta"><em><%= role.period %></em><% if (role.location) { %> · <em><%= role.location %></em><% } %></p>
+                <% if (role.intro) { %><p><%= role.intro %></p><% } %>
+                <% if (role.highlights) { %>
+                  <% role.highlights.forEach(function (block) { %>
+                    <p><strong><%= block.title %></strong></p>
+                    <ul>
+                      <% block.bullets.forEach(function (bullet) { %>
+                        <li><%= bullet %></li>
+                      <% }); %>
+                    </ul>
+                  <% }); %>
+                <% } %>
+                <% if (role.bullets) { %>
+                  <ul>
+                    <% role.bullets.forEach(function (bullet) { %>
+                      <li><%= bullet %></li>
+                    <% }); %>
+                  </ul>
+                <% } %>
+              </div>
+            <% }); %>
+          </div>
+        <% }); %>
+      </section>
+
+      <hr class="resume-doc__rule">
+
+      <section class="resume-doc__section">
+        <h2>Selected Projects</h2>
+        <ul>
+          <% content.resume.projects.forEach(function (item) { %>
+            <li><%= item %></li>
+          <% }); %>
+        </ul>
+      </section>
+
+      <hr class="resume-doc__rule">
+
+      <section class="resume-doc__section">
+        <h2>Key Achievements</h2>
+        <ul>
+          <% content.resume.achievements.forEach(function (item) { %>
+            <li><%= item %></li>
+          <% }); %>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <%- include('partials/footer') %>
+<%- include('partials/scripts') %>

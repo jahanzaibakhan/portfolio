@@ -1,0 +1,20 @@
+<section class="section skills" id="skills">
+  <div class="container">
+    <div class="section__header reveal">
+      <h2 class="section__title">Skills</h2>
+      <div class="section__line"></div>
+    </div>
+    <div class="skills__grid">
+      <% content.skills.forEach(function (group) { %>
+        <article class="skill-card reveal">
+          <h3 class="skill-card__title"><%= group.title %></h3>
+          <ul class="skill-card__list">
+            <% group.items.forEach(function (item) { %>
+              <li><%= item %></li>
+            <% }); %>
+          </ul>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>

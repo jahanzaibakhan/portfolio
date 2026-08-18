@@ -3,13 +3,14 @@ module.exports = {
     name: 'Jahanzaib Khan',
     title: 'Cloud / DevOps / Site Reliability Engineer — building AI-driven automation for infrastructure operations',
     tagline: 'I keep production infrastructure fast, secure, and self-healing — and I build the AI tools that help me do it.',
-    cvPath: '/assets/Jahanzaib_Khan_CV.pdf',
+    cvPath: '/download/cv',
+    cvFileName: 'Jahanzaib_Khan_CV.pdf',
     year: new Date().getFullYear(),
   },
 
   about: {
     paragraphs: [
-      'I\'m a Cloud Engineer II on the Proactive Monitoring team at Cloudways (a DigitalOcean company), based in Karachi, Pakistan, with 3+ years of experience across cloud infrastructure, incident response, and — increasingly — AI-assisted tooling. I started in front-end development (WordPress/Shopify/Wix) before moving fully into cloud/DevOps.',
+      'I\'m a Cloud Engineer II on the Proactive Monitoring team at Cloudways (a DigitalOcean company), based in Karachi, Pakistan, with 3+ years of experience across cloud infrastructure, incident response, and — increasingly — AI-assisted tooling. I started in front-end development (WordPress) before moving fully into cloud/DevOps.',
       'Day to day I manage production WordPress, Magento, and Node.js infrastructure: Linux, Nginx, Apache, MySQL/MariaDB, Cloudflare, Redis, Imunify360. What I care about most right now is building AI-powered internal tooling — Node.js apps wired into the Claude API and agentic tool-use workflows — that automate the repetitive parts of ops work (RCA drafting, ticket formatting, server diagnostics) so engineers can focus on harder problems.',
     ],
   },
@@ -68,8 +69,6 @@ module.exports = {
       items: [
         'WordPress',
         'WooCommerce',
-        'Shopify',
-        'Wix',
         'HTML/CSS/JS',
         'PHP',
       ],
@@ -130,6 +129,23 @@ module.exports = {
     linkedin: 'https://linkedin.com/in/jahanzaib-khan-2b03944b',
   },
 
+  bento: {
+    heroTitle: 'Cloud / DevOps / Site Reliability Engineer',
+    availability: 'Available for opportunities',
+    about: 'Cloud Engineer II on the Proactive Monitoring team at Cloudways (a DigitalOcean company), based in Karachi, Pakistan, with 3+ years across cloud infrastructure, incident response, and AI-assisted tooling. Started in front-end development (WordPress) before moving fully into cloud/DevOps — managing production WordPress, Magento, and Node.js infrastructure across Linux, Nginx, Apache, MySQL/MariaDB, Cloudflare, Redis, and Imunify360. Now focused on building AI-powered internal tooling — Node.js apps wired into the Claude API and agentic tool-use workflows — to automate RCA drafting, ticket formatting, and server diagnostics.',
+    currentlyBuilding: {
+      title: 'Agentic Server-Diagnostics App',
+      description: 'Extending an MCP-based tool-use setup into a standalone agentic Node.js app that lets me query and diagnose live Cloudways servers through natural-language, tool-calling loops instead of manual SSH investigation.',
+      status: 'In Progress',
+    },
+    skills: [
+      { id: 'cloud', label: 'Cloud & Infra', icon: '☁️', items: ['Linux', 'Nginx', 'Apache2', 'MySQL/MariaDB', 'Cloudflare', 'AWS EC2', 'DigitalOcean', 'Imunify360', 'Redis', 'OpenSearch'] },
+      { id: 'ai', label: 'AI & Automation', icon: '🤖', items: ['Anthropic Claude API', 'OpenAI API', 'Agentic/MCP Workflows', 'Cursor AI', 'Prompt Engineering'] },
+      { id: 'dev', label: 'Development', icon: '⚡', items: ['Node.js', 'Express', 'EJS', 'Knex.js', 'PM2', 'REST APIs', 'Git'] },
+      { id: 'ops', label: 'Monitoring & Ops', icon: '📊', items: ['Proactive Monitoring', 'RCA', 'OpsGenie', 'Zendesk', 'SLA Alerting', 'Site Optimization'] },
+    ],
+  },
+
   resume: {
     headline: 'Cloud Engineer II | DevOps / SRE / AI Automation',
     location: 'Karachi, Pakistan',
@@ -157,7 +173,7 @@ module.exports = {
       },
       {
         label: 'Web Platforms',
-        items: 'WordPress, WooCommerce, Shopify, Wix, HTML/CSS/JS, PHP',
+        items: 'WordPress, WooCommerce, HTML/CSS/JS, PHP',
       },
     ],
     experience: [

@@ -5,18 +5,45 @@
       <div class="section__line"></div>
     </div>
     <div class="projects__grid">
-      <% content.projects.forEach(function (project) { %>
-        <article class="project-card reveal">
-          <div class="project-card__top">
-            <h3 class="project-card__title"><%= project.title %></h3>
-            <span class="project-card__badge project-card__badge--<%= project.status.toLowerCase().replace(/\s+/g, '-') %>"><%= project.status %></span>
-          </div>
-          <p class="project-card__desc"><%= project.description %></p>
-          <div class="project-card__tags">
-            <% project.tags.forEach(function (tag) { %>
-              <span class="tag"><%= tag %></span>
-            <% }); %>
-          </div>
+      <% content.projects.forEach(function (project) {
+        var hasImage = project.image_url;
+      %>
+        <article
+          class="<%= hasImage ? 'project-flip project-card' : 'project-card' %> reveal"
+          <% if (hasImage) { %>
+            data-flip-card
+            data-project-title="<%= project.title %>"
+            tabindex="0"
+            role="button"
+            aria-pressed="false"
+            aria-label="View preview for <%= project.title %>"
+          <% } %>
+        >
+          <% if (hasImage) { %>
+            <div class="project-flip__inner">
+              <div class="project-flip__front project-card__surface">
+          <% } %>
+                <div class="project-card__top">
+                  <h3 class="project-card__title"><%= project.title %></h3>
+                  <span class="project-card__badge project-card__badge--<%= project.status.toLowerCase().replace(/\s+/g, '-') %>"><%= project.status %></span>
+                </div>
+                <p class="project-card__desc"><%= project.description %></p>
+                <div class="project-card__tags">
+                  <% project.tags.forEach(function (tag) { %>
+                    <span class="tag"><%= tag %></span>
+                  <% }); %>
+                </div>
+                <% if (hasImage) { %>
+                  <span class="project-flip__hint">Click to preview</span>
+                <% } %>
+          <% if (hasImage) { %>
+              </div>
+              <div class="project-flip__back">
+                <img src="<%= project.image_url %>" alt="<%= project.title %> preview" loading="lazy">
+                <span class="project-flip__back-overlay">Click to return</span>
+              </div>
+            </div>
+          <% } %>
         </article>
       <% }); %>
     </div>

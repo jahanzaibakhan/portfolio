@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Jahanzaib Khan">
+  <defs>
+    <linearGradient id="g" x1="40" y1="20" x2="140" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#99f6e4"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="36" fill="#060912"/>
+  <path fill="url(#g)" d="
+    M90 18
+    C68 18 50 24 34 34
+    L22 50
+    L28 68
+    L44 72
+    L44 56
+    L56 44
+    L90 38
+    L124 44
+    L136 56
+    L136 72
+    L152 68
+    L158 50
+    L146 34
+    C130 24 112 18 90 18
+    Z
+    M90 50
+    C69 50 54 68 54 88
+    C54 108 69 124 90 124
+    C111 124 126 108 126 88
+    C126 68 111 50 90 50
+    Z"/>
+  <ellipse cx="73" cy="84" rx="10" ry="13" fill="#060912"/>
+  <ellipse cx="107" cy="84" rx="10" ry="13" fill="#060912"/>
+  <path fill="#060912" d="M90 92 L83 108 H97 Z"/>
+  <path fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round" opacity="0.85"
+    d="M38 58 L28 48 M142 58 L152 48"/>
+</svg>

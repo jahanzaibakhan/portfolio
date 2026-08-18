@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in | Portfolio Admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/css/admin.css?v=2">
+</head>
+<body class="admin-body admin-body--login">
+  <div class="admin-login-bg" aria-hidden="true"></div>
+
+  <main class="admin-login">
+    <section class="admin-login-card">
+      <header class="admin-login-header">
+        <div class="admin-login-brand">
+          <span class="admin-login-dot" aria-hidden="true"></span>
+          <span class="admin-login-brand__text">portfolio<span class="admin-login-brand__accent">.ops</span></span>
+        </div>
+        <h1>Admin sign in</h1>
+        <p class="admin-login-sub">Manage your portfolio theme, projects, and skills.</p>
+      </header>
+
+      <% if (error) { %>
+        <div class="admin-alert admin-alert--error" role="alert">
+          <strong>Sign-in failed.</strong> <%= error %>
+        </div>
+      <% } %>
+
+      <form method="post" action="<%= adminBase %>" class="admin-login-form" id="login-form">
+        <div class="admin-field">
+          <label class="admin-field__label" for="username">Username</label>
+          <input id="username" type="text" name="username" required autocomplete="username" spellcheck="false" placeholder="Enter username">
+        </div>
+
+        <div class="admin-field">
+          <label class="admin-field__label" for="password">Password</label>
+          <div class="admin-password-wrap">
+            <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Enter password">
+            <button type="button" class="admin-password-toggle" id="toggle-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="admin-btn admin-btn--full" id="login-submit">
+          <span class="admin-btn__text">Sign in</span>
+          <span class="admin-btn__loading" hidden>Signing in…</span>
+        </button>
+      </form>
+    </section>
+
+    <p class="admin-login-foot">
+      <a href="/">← Back to portfolio</a>
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('login-form');
+      var submit = document.getElementById('login-submit');
+      var toggle = document.getElementById('toggle-password');
+      var password = document.getElementById('password');
+
+      if (toggle && password) {
+        toggle.addEventListener('click', function () {
+          var show = password.type === 'password';
+          password.type = show ? 'text' : 'password';
+          toggle.textContent = show ? 'Hide' : 'Show';
+          toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        });
+      }
+
+      if (form && submit) {
+        form.addEventListener('submit', function () {
+          submit.disabled = true;
+          submit.querySelector('.admin-btn__text').hidden = true;
+          submit.querySelector('.admin-btn__loading').hidden = false;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

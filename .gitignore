@@ -3,3 +3,6 @@ node_modules/
 .DS_Store
 npm-debug.log*
 .pm2/
+data/settings.json
+data/projects.json
+data/skills.json

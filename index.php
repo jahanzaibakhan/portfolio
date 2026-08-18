@@ -4,7 +4,7 @@ declare(strict_types=1);
 $upstream = 'http://127.0.0.1:3070';
 $uri = $_SERVER['REQUEST_URI'] ?? '/';
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-$contentType = $_SERVER['CONTENT_TYPE'] ?? '';
+$contentType = $_SERVER['CONTENT_TYPE'] ?? $_SERVER['HTTP_CONTENT_TYPE'] ?? '';
 $rawBody = file_get_contents('php://input');
 
 if (!function_exists('curl_init')) {
@@ -13,13 +13,46 @@ if (!function_exists('curl_init')) {
     exit;
 }
 
+// Browser form POSTs are parsed into $_POST — php://input is often empty.
+$postBody = null;
+$multipartFields = null;
+$isMultipart = stripos($contentType, 'multipart/form-data') !== false;
+
+if (in_array($method, ['POST', 'PUT', 'PATCH', 'DELETE'], true)) {
+    if ($isMultipart && (!empty($_POST) || !empty($_FILES))) {
+        $multipartFields = $_POST;
+        foreach ($_FILES as $field => $file) {
+            if (is_array($file['tmp_name'])) {
+                continue;
+            }
+            if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK && is_uploaded_file($file['tmp_name'])) {
+                $multipartFields[$field] = new CURLFile(
+                    $file['tmp_name'],
+                    $file['type'] ?: 'application/octet-stream',
+                    $file['name'] ?: 'upload.bin'
+                );
+            }
+        }
+    } elseif ($rawBody !== '' && $rawBody !== false) {
+        $postBody = $rawBody;
+    } elseif (!empty($_POST)) {
+        $postBody = http_build_query($_POST);
+        $contentType = 'application/x-www-form-urlencoded';
+    }
+}
+
 $ch = curl_init($upstream . $uri);
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $method);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_HEADER, true);
 curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
 curl_setopt($ch, CURLOPT_TIMEOUT, 60);
-curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 15);
+// UptimeRobot sends HEAD. Without NOBODY, PHP cURL still waits for Content-Length
+// bytes (Express advertises the HTML size), then fails with errno 18 → 502.
+if (strtoupper($method) === 'HEAD') {
+    curl_setopt($ch, CURLOPT_NOBODY, true);
+}
 
 $curlHeaders = [
     'Host: ' . ($_SERVER['HTTP_HOST'] ?? 'localhost'),
@@ -31,11 +64,13 @@ if (!empty($_SERVER['HTTP_COOKIE'])) {
     $curlHeaders[] = 'Cookie: ' . $_SERVER['HTTP_COOKIE'];
 }
 
-if (in_array($method, ['POST', 'PUT', 'PATCH', 'DELETE'], true) && $rawBody !== '') {
+if ($multipartFields !== null) {
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $multipartFields);
+} elseif ($postBody !== null) {
     if ($contentType) {
         $curlHeaders[] = 'Content-Type: ' . $contentType;
     }
-    curl_setopt($ch, CURLOPT_POSTFIELDS, $rawBody);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $postBody);
 } elseif ($contentType) {
     $curlHeaders[] = 'Content-Type: ' . $contentType;
 }

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="<%= content.site.name %> — <%= content.site.tagline %>">
+  <title><%= content.site.name %> | Dashboard</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/bento.css">
+  <link rel="stylesheet" href="/css/project-flip.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        document.documentElement.setAttribute('data-theme', stored || 'dark');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bento-body">
+  <header class="bento-header">
+    <div class="bento-header__brand">
+      <span class="status-dot status-dot--live"></span>
+      <span><%= content.site.name.split(' ')[0] %>.ops</span>
+    </div>
+    <nav class="bento-header__nav">
+      <a href="/resume">Resume</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle theme">
+        <span class="theme-toggle__label">Theme</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="bento-shell container">
+    <div class="bento-grid">
+      <!-- Hero -->
+      <article class="bento-card bento-card--hero reveal" id="top">
+        <div class="bento-card__badge">
+          <span class="status-dot status-dot--live status-dot--pulse"></span>
+          <%= content.bento.availability %>
+        </div>
+        <h1><%= content.site.name %></h1>
+        <p class="bento-hero__title"><%= content.bento.heroTitle %></p>
+        <p class="bento-hero__tagline"><%= content.site.tagline %></p>
+        <div class="bento-hero__actions">
+          <a class="bento-btn bento-btn--primary" href="<%= content.site.cvPath %>" download="<%= content.site.cvFileName %>">Download CV</a>
+          <a class="bento-btn bento-btn--ghost" href="#contact-card">Contact Me</a>
+        </div>
+      </article>
+
+      <!-- Currently building -->
+      <article class="bento-card bento-card--building reveal">
+        <div class="bento-card__head">
+          <span class="mono-label">currently_building</span>
+          <span class="status-pill status-pill--amber"><span class="status-dot status-dot--amber status-dot--pulse"></span><%= content.bento.currentlyBuilding.status %></span>
+        </div>
+        <h2><%= content.bento.currentlyBuilding.title %></h2>
+        <p><%= content.bento.currentlyBuilding.description %></p>
+      </article>
+
+      <!-- About -->
+      <article class="bento-card bento-card--about reveal" id="about-card">
+        <div class="bento-about__layout">
+          <div class="bento-about__photo">
+            <img src="/assets/profile.jpeg" alt="<%= content.site.name %>" width="120" height="120" loading="lazy">
+          </div>
+          <div class="bento-about__text">
+            <span class="mono-label">about</span>
+            <p><%= content.bento.about %></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Skills -->
+      <% content.bento.skills.forEach(function (skill, i) { %>
+        <article class="bento-card bento-card--skill reveal" data-skill="<%= skill.id %>">
+          <div class="bento-skill__icon" aria-hidden="true"><%= skill.icon %></div>
+          <h3><%= skill.label %></h3>
+          <div class="bento-skill__tools mono-label"><%= skill.items.join(' · ') %></div>
+        </article>
+      <% }); %>
+
+      <!-- Projects -->
+      <% content.projects.forEach(function (project) {
+        var isLive = project.status === 'Live' || project.status === 'Internal Tool' || project.status === 'Personal';
+        var size = project.card_size || 'medium';
+        var hasImage = project.image_url;
+      %>
+        <article
+          class="bento-card bento-card--project bento-card--<%= size %> reveal<%= hasImage ? ' project-flip' : '' %>"
+          <% if (hasImage) { %>
+            data-flip-card
+            data-project-title="<%= project.title %>"
+            tabindex="0"
+            role="button"
+            aria-pressed="false"
+            aria-label="View preview for <%= project.title %>"
+          <% } %>
+        >
+          <% if (hasImage) { %><div class="project-flip__inner"><div class="project-flip__front bento-card__surface"><% } %>
+          <div class="bento-card__head">
+            <span class="mono-label">project</span>
+            <span class="status-pill <%= isLive ? 'status-pill--live' : 'status-pill--amber' %>">
+              <span class="status-dot <%= isLive ? 'status-dot--live' : 'status-dot--amber' %><%= project.status === 'In Progress' ? ' status-dot--pulse' : '' %>"></span>
+              Status: <%= project.status %>
+            </span>
+          </div>
+          <h2><%= project.title %></h2>
+          <p><%= project.description %></p>
+          <% if (project.last_updated) { %>
+            <p class="bento-meta mono-label">Last updated: <%= project.last_updated %></p>
+          <% } %>
+          <div class="bento-tags">
+            <% project.tags.forEach(function (tag) { %>
+              <span class="bento-tag"><%= tag %></span>
+            <% }); %>
+          </div>
+          <% if (hasImage) { %>
+            <span class="project-flip__hint">Click to preview</span>
+          </div>
+          <div class="project-flip__back">
+            <img src="<%= project.image_url %>" alt="<%= project.title %> preview" loading="lazy">
+            <span class="project-flip__back-overlay">Click to return</span>
+          </div></div><% } %>
+        </article>
+      <% }); %>
+
+      <!-- Contact -->
+      <article class="bento-card bento-card--contact reveal" id="contact-card">
+        <span class="mono-label">connect</span>
+        <h2><%= content.contact.heading %></h2>
+        <p><%= content.contact.subtext %></p>
+        <div class="bento-contact__actions">
+          <a class="bento-contact-btn" href="<%= content.contact.whatsapp %>" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="bento-contact-btn" href="<%= content.contact.email %>">Email</a>
+          <a class="bento-contact-btn" href="<%= content.contact.linkedin %>" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="bento-footer">
+    <div class="container bento-footer__inner">
+      <p>© <%= content.site.year %> <%= content.site.name %></p>
+      <div class="bento-footer__social">
+        <a href="<%= content.contact.linkedin %>" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="<%= content.contact.email %>">Email</a>
+        <a href="<%= content.contact.whatsapp %>" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/bento.js" defer></script>
+  <script src="/js/project-flip.js" defer></script>
+</body>
+</html>

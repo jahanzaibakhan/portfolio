@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Admin</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <a href="<%= adminBase %>">← Dashboard</a>
+    <form method="post" action="<%= adminBase %>/logout"><button type="submit" class="admin-link-btn">Logout</button></form>
+  </header>
+  <main class="admin-main container">
+    <div class="admin-row">
+      <h1>Projects</h1>
+      <a class="admin-btn" href="<%= adminBase %>/projects/new">Add project</a>
+    </div>
+    <% if (message) { %><p class="admin-success"><%= message %></p><% } %>
+    <div class="admin-table-wrap admin-card">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Order</th><th>Title</th><th>Status</th><th>Size</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% projects.forEach(function (p) { %>
+            <tr>
+              <td><%= p.sort_order %></td>
+              <td><%= p.title %></td>
+              <td><%= p.status %></td>
+              <td><%= p.card_size %></td>
+              <td class="admin-actions">
+                <a href="<%= adminBase %>/projects/<%= p.id %>/edit">Edit</a>
+                <form method="post" action="<%= adminBase %>/projects/<%= p.id %>/delete" onsubmit="return confirm('Delete this project?')">
+                  <button type="submit" class="admin-link-btn admin-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills | Admin</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <a href="<%= adminBase %>">← Dashboard</a>
+    <form method="post" action="<%= adminBase %>/logout"><button type="submit" class="admin-link-btn">Logout</button></form>
+  </header>
+  <main class="admin-main container">
+    <div class="admin-row">
+      <h1>Skill categories</h1>
+      <a class="admin-btn" href="<%= adminBase %>/skills/new">Add category</a>
+    </div>
+    <% if (message) { %><p class="admin-success"><%= message %></p><% } %>
+    <div class="admin-table-wrap admin-card">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Order</th><th>Icon</th><th>Title</th><th>Bento label</th><th>Tools</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% skills.forEach(function (s) { %>
+            <tr>
+              <td><%= s.sort_order %></td>
+              <td><%= s.icon %></td>
+              <td><%= s.title %></td>
+              <td><%= s.label %></td>
+              <td><%= s.items.length %> item(s)</td>
+              <td class="admin-actions">
+                <a href="<%= adminBase %>/skills/<%= s.id %>/edit">Edit</a>
+                <form method="post" action="<%= adminBase %>/skills/<%= s.id %>/delete" onsubmit="return confirm('Delete this skill category?')">
+                  <button type="submit" class="admin-link-btn admin-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

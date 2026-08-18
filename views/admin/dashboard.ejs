@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Portfolio</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <strong>Portfolio · Admin</strong>
+    <form method="post" action="<%= adminBase %>/logout"><button type="submit" class="admin-link-btn">Logout</button></form>
+  </header>
+  <main class="admin-main container">
+    <% if (message) { %><p class="admin-success"><%= message %></p><% } %>
+
+    <section class="admin-card">
+      <h2>Active Theme</h2>
+      <p>Choose which design all visitors see on the homepage.</p>
+      <form method="post" action="<%= adminBase %>/theme" class="admin-theme-form">
+        <label class="admin-theme-option<%= activeTheme === 'classic' ? ' is-active' : '' %>">
+          <input type="radio" name="theme" value="classic" <%= activeTheme === 'classic' ? 'checked' : '' %>>
+          <span><strong>Classic</strong> — scrolling sections portfolio</span>
+        </label>
+        <label class="admin-theme-option<%= activeTheme === 'bento' ? ' is-active' : '' %>">
+          <input type="radio" name="theme" value="bento" <%= activeTheme === 'bento' ? 'checked' : '' %>>
+          <span><strong>Bento Dashboard</strong> — monitoring-style grid cards</span>
+        </label>
+        <button type="submit" class="admin-btn">Save theme</button>
+      </form>
+      <p class="admin-hint"><a href="/" target="_blank">Preview site ↗</a> · Resume stays classic at <a href="/resume" target="_blank">/resume</a></p>
+    </section>
+
+    <section class="admin-card">
+      <h2>Projects</h2>
+      <p><%= projectCount %> project(s). Add, edit, or delete portfolio projects.</p>
+      <a class="admin-btn" href="<%= adminBase %>/projects">Manage projects</a>
+    </section>
+
+    <section class="admin-card">
+      <h2>Skills</h2>
+      <p><%= skillCount %> skill categor<%= skillCount === 1 ? 'y' : 'ies' %>. Edit tool lists for classic and bento themes.</p>
+      <a class="admin-btn" href="<%= adminBase %>/skills">Manage skills</a>
+    </section>
+  </main>
+</body>
+</html>

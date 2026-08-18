@@ -10,7 +10,7 @@
   var siteHeader = document.querySelector('.site-header');
 
   function getPreferredTheme() {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'dark';
   }
 
   function setTheme(theme) {
@@ -28,16 +28,6 @@
       setTheme(next);
     });
   }
-
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (event) {
-    try {
-      if (!localStorage.getItem('theme')) {
-        setTheme(event.matches ? 'dark' : 'light');
-      }
-    } catch (e) {
-      /* ignore */
-    }
-  });
 
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', function () {

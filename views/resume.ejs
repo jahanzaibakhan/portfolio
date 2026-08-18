@@ -1,9 +1,9 @@
-<%- include('partials/head', { pageTitle: 'Résumé | ' + content.site.name, bodyClass: 'page-resume' }) %>
+<%- include('partials/head', { pageTitle: 'Resume | ' + content.site.name, bodyClass: 'page-resume' }) %>
   <%- include('partials/header') %>
   <main class="resume-page">
     <article class="resume-doc container reveal">
       <header class="resume-doc__header">
-        <p class="resume-doc__label">résumé/</p>
+        <p class="resume-doc__label">resume/</p>
         <h1><%= content.site.name %></h1>
         <ul class="resume-doc__meta">
           <li><strong><%= content.resume.headline %></strong></li>
@@ -13,7 +13,7 @@
           <li><strong>WhatsApp:</strong> <a href="<%= content.contact.whatsapp %>" target="_blank" rel="noopener noreferrer">+92 333 9232822</a></li>
         </ul>
         <div class="resume-doc__actions">
-          <a class="btn btn--primary" href="<%= content.site.cvPath %>" download>
+          <a class="btn btn--primary" href="<%= content.site.cvPath %>" download="<%= content.site.cvFileName %>">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Download PDF
           </a>

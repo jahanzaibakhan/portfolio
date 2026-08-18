@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JK">
+  <defs>
+    <linearGradient id="g" x1="18" y1="8" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#99f6e4"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="13" fill="#060912"/>
+  <!-- Punisher-style skull + forehead bars (original stylized mark) -->
+  <path fill="url(#g)" d="
+    M32 7
+    C24 7 18 9 12 12
+    L8 18
+    L10 24
+    L16 26
+    L16 20
+    L20 16
+    L32 14
+    L44 16
+    L48 20
+    L48 26
+    L54 24
+    L56 18
+    L52 12
+    C46 9 40 7 32 7
+    Z
+    M32 18
+    C24.5 18 19 24 19 31
+    C19 38 24 44 32 44
+    C40 44 45 38 45 31
+    C45 24 39.5 18 32 18
+    Z"/>
+  <!-- Eyes -->
+  <ellipse cx="26" cy="30" rx="3.5" ry="4.5" fill="#060912"/>
+  <ellipse cx="38" cy="30" rx="3.5" ry="4.5" fill="#060912"/>
+  <!-- Nose -->
+  <path fill="#060912" d="M32 33 L29.5 38.5 H34.5 Z"/>
+  <!-- Dev accent: subtle code bracket hints on bars -->
+  <path fill="none" stroke="#818cf8" stroke-width="1.6" stroke-linecap="round" opacity="0.85"
+    d="M14 21 L11 18 M50 21 L53 18"/>
+</svg>

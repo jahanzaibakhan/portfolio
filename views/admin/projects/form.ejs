@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= project ? 'Edit' : 'New' %> Project | Admin</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <a href="<%= adminBase %>/projects">← Projects</a>
+  </header>
+  <main class="admin-main container">
+    <h1><%= project && project.id ? 'Edit project' : 'New project' %></h1>
+    <% if (error) { %><p class="admin-error"><%= error %></p><% } %>
+    <form class="admin-card admin-form" method="post" enctype="multipart/form-data" action="<%= project && project.id ? adminBase + '/projects/' + project.id : adminBase + '/projects' %>">
+      <label>Title<input type="text" name="title" value="<%= project ? project.title : '' %>" required></label>
+      <label>Description<textarea name="description" rows="4" required><%= project ? project.description : '' %></textarea></label>
+      <label>Tags (comma-separated)<input type="text" name="tags" value="<%= project && project.tags ? (Array.isArray(project.tags) ? project.tags.join(', ') : project.tags) : '' %>"></label>
+      <label>Status
+        <select name="status">
+          <% ['Live', 'In Progress', 'Internal Tool', 'Personal'].forEach(function (s) { %>
+            <option value="<%= s %>" <%= project && project.status === s ? 'selected' : '' %>><%= s %></option>
+          <% }); %>
+        </select>
+      </label>
+      <label>Card size
+        <select name="card_size">
+          <% ['small', 'medium', 'large'].forEach(function (s) { %>
+            <option value="<%= s %>" <%= project && project.card_size === s ? 'selected' : '' %>><%= s %></option>
+          <% }); %>
+        </select>
+      </label>
+      <label>Last updated label<input type="text" name="last_updated" placeholder="Aug 2025" value="<%= project && project.last_updated ? project.last_updated : '' %>"></label>
+      <label>Sort order<input type="number" name="sort_order" value="<%= project ? project.sort_order : 0 %>"></label>
+
+      <div class="admin-form-section">
+        <label>Project preview image
+          <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
+        </label>
+        <p class="admin-hint">Shown on the back when visitors click/flip a project card. Max 5 MB. JPEG, PNG, WebP, or GIF.</p>
+        <% if (project && project.image_url) { %>
+          <div class="admin-image-preview">
+            <img src="<%= project.image_url %>" alt="Current project preview">
+            <label class="admin-checkbox"><input type="checkbox" name="remove_image" value="1"> Remove current image</label>
+          </div>
+        <% } %>
+      </div>
+
+      <button type="submit" class="admin-btn">Save project</button>
+    </form>
+  </main>
+</body>
+</html>

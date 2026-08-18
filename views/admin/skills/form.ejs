@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= skill ? 'Edit' : 'New' %> Skill | Admin</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <a href="<%= adminBase %>/skills">← Skills</a>
+  </header>
+  <main class="admin-main container">
+    <h1><%= skill && skill.id ? 'Edit skill category' : 'New skill category' %></h1>
+    <% if (error) { %><p class="admin-error"><%= error %></p><% } %>
+    <form class="admin-card admin-form" method="post" action="<%= skill && skill.id ? adminBase + '/skills/' + skill.id : adminBase + '/skills' %>">
+      <label>Title (classic theme)<input type="text" name="title" value="<%= skill ? skill.title : '' %>" required placeholder="Cloud & Infrastructure"></label>
+      <label>Bento label<input type="text" name="label" value="<%= skill ? skill.label : '' %>" placeholder="Cloud & Infra"></label>
+      <label>Icon (bento card)<input type="text" name="icon" value="<%= skill ? skill.icon : '' %>" placeholder="☁️" maxlength="8"></label>
+      <label>Tools (comma-separated)<textarea name="items" rows="4" required placeholder="Linux, Nginx, Apache2"><%= skill && skill.items ? (Array.isArray(skill.items) ? skill.items.join(', ') : skill.items) : '' %></textarea></label>
+      <label>Sort order<input type="number" name="sort_order" value="<%= skill ? skill.sort_order : 0 %>"></label>
+      <button type="submit" class="admin-btn">Save category</button>
+    </form>
+  </main>
+</body>
+</html>

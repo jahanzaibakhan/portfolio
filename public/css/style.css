@@ -13,6 +13,15 @@
   --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   --shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
   --shadow-glow: 0 0 40px rgba(45, 212, 191, 0.15);
+  --mesh-opacity: 0.4;
+  --mesh-color-1: rgba(45, 212, 191, 0.35);
+  --mesh-color-2: rgba(99, 102, 241, 0.3);
+  --mesh-color-3: rgba(14, 165, 233, 0.25);
+  --grid-color: rgba(45, 212, 191, 0.08);
+  --particle-opacity: 0.45;
+  --beam-color: rgba(45, 212, 191, 0.2);
+  --beam-opacity: 0.5;
+  --orb-opacity: 0.75;
 }
 
 [data-theme='light'] {
@@ -23,13 +32,22 @@
   --text-muted: #4b5568;
   --border: rgba(12, 18, 34, 0.08);
   --header-bg: rgba(243, 246, 251, 0.82);
-  --hero-gradient-1: rgba(45, 212, 191, 0.35);
-  --hero-gradient-2: #f3f6fb;
-  --hero-gradient-3: rgba(99, 102, 241, 0.25);
+  --hero-gradient-1: rgba(45, 212, 191, 0.65);
+  --hero-gradient-2: rgba(243, 246, 251, 0.4);
+  --hero-gradient-3: rgba(99, 102, 241, 0.5);
   --card-hover: rgba(45, 212, 191, 0.08);
-  --orb-1: rgba(45, 212, 191, 0.35);
-  --orb-2: rgba(99, 102, 241, 0.28);
-  --orb-3: rgba(56, 189, 248, 0.22);
+  --orb-1: rgba(45, 212, 191, 0.62);
+  --orb-2: rgba(99, 102, 241, 0.52);
+  --orb-3: rgba(56, 189, 248, 0.48);
+  --mesh-opacity: 0.72;
+  --mesh-color-1: rgba(45, 212, 191, 0.55);
+  --mesh-color-2: rgba(99, 102, 241, 0.45);
+  --mesh-color-3: rgba(14, 165, 233, 0.4);
+  --grid-color: rgba(13, 148, 136, 0.14);
+  --particle-opacity: 0.65;
+  --beam-color: rgba(45, 212, 191, 0.28);
+  --beam-opacity: 0.85;
+  --orb-opacity: 0.9;
 }
 
 [data-theme='dark'] {
@@ -44,9 +62,18 @@
   --hero-gradient-2: #060912;
   --hero-gradient-3: rgba(79, 70, 229, 0.35);
   --card-hover: rgba(45, 212, 191, 0.06);
-  --orb-1: rgba(45, 212, 191, 0.22);
-  --orb-2: rgba(99, 102, 241, 0.2);
-  --orb-3: rgba(14, 165, 233, 0.15);
+  --orb-1: rgba(45, 212, 191, 0.28);
+  --orb-2: rgba(99, 102, 241, 0.26);
+  --orb-3: rgba(14, 165, 233, 0.2);
+  --mesh-opacity: 0.38;
+  --mesh-color-1: rgba(45, 212, 191, 0.4);
+  --mesh-color-2: rgba(99, 102, 241, 0.35);
+  --mesh-color-3: rgba(14, 165, 233, 0.3);
+  --grid-color: rgba(45, 212, 191, 0.06);
+  --particle-opacity: 0.5;
+  --beam-color: rgba(45, 212, 191, 0.15);
+  --beam-opacity: 0.45;
+  --orb-opacity: 0.8;
 }
 
 *, *::before, *::after {
@@ -106,7 +133,7 @@ ul {
   backdrop-filter: blur(16px) saturate(1.2);
   background: var(--header-bg);
   border-bottom: 1px solid var(--border);
-  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition), padding var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
 .site-header.is-scrolled {
@@ -259,76 +286,169 @@ ul {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: var(--particle-opacity);
+}
+
+.hero__mesh {
+  position: absolute;
+  inset: -60%;
+  background:
+    conic-gradient(from 0deg at 50% 50%,
+      transparent 0deg,
+      var(--mesh-color-1) 55deg,
+      transparent 110deg,
+      var(--mesh-color-2) 165deg,
+      transparent 220deg,
+      var(--mesh-color-3) 275deg,
+      transparent 330deg,
+      var(--mesh-color-1) 360deg);
+  opacity: var(--mesh-opacity);
+  filter: blur(70px);
+  animation: meshRotate 28s linear infinite;
 }
 
 .hero__gradient {
   position: absolute;
-  inset: -20%;
+  inset: -30%;
   background:
-    radial-gradient(circle at 20% 20%, var(--hero-gradient-1), transparent 45%),
-    radial-gradient(circle at 80% 10%, var(--hero-gradient-3), transparent 40%),
-    linear-gradient(180deg, var(--hero-gradient-2), var(--bg));
-  animation: gradientShift 14s ease-in-out infinite alternate;
+    radial-gradient(circle at 15% 25%, var(--hero-gradient-1), transparent 42%),
+    radial-gradient(circle at 85% 15%, var(--hero-gradient-3), transparent 38%),
+    radial-gradient(circle at 50% 90%, var(--hero-gradient-1), transparent 45%),
+    linear-gradient(180deg, var(--hero-gradient-2), transparent 70%);
+  animation: gradientShift 16s ease-in-out infinite alternate;
+}
+
+.hero__grid {
+  position: absolute;
+  inset: -10%;
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 10%, transparent 75%);
+  animation: gridMove 18s linear infinite;
 }
 
 .hero__particles {
   position: absolute;
   inset: 0;
-  opacity: 0.4;
+  opacity: var(--particle-opacity);
   background-image:
-    radial-gradient(circle, var(--accent) 1px, transparent 1px);
-  background-size: 52px 52px;
-  mask-image: radial-gradient(circle at center, black, transparent 75%);
-  animation: particleDrift 24s linear infinite;
+    radial-gradient(circle, var(--accent) 1.5px, transparent 1.5px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 40%, black 15%, transparent 72%);
+  animation: particleDrift 22s linear infinite;
+}
+
+.hero__beam {
+  position: absolute;
+  width: 140%;
+  height: 35%;
+  left: -20%;
+  background: linear-gradient(90deg, transparent 0%, var(--beam-color) 45%, var(--beam-color) 55%, transparent 100%);
+  transform: rotate(-18deg);
+  opacity: var(--beam-opacity);
+  filter: blur(8px);
+}
+
+.hero__beam--1 {
+  top: 15%;
+  animation: beamSweep 9s ease-in-out infinite;
+}
+
+.hero__beam--2 {
+  top: 55%;
+  animation: beamSweep 12s ease-in-out infinite reverse;
+  animation-delay: -4s;
+  opacity: calc(var(--beam-opacity) * 0.7);
 }
 
 .hero__orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.7;
-  animation: orbFloat 12s ease-in-out infinite alternate;
+  filter: blur(55px);
+  opacity: var(--orb-opacity);
+  will-change: transform;
 }
 
 .hero__orb--1 {
-  width: 320px;
-  height: 320px;
-  top: 10%;
-  left: -5%;
+  width: 340px;
+  height: 340px;
+  top: 5%;
+  left: -8%;
   background: var(--orb-1);
+  animation: orbDrift1 14s ease-in-out infinite;
 }
 
 .hero__orb--2 {
-  width: 280px;
-  height: 280px;
-  top: 20%;
-  right: -8%;
+  width: 300px;
+  height: 300px;
+  top: 15%;
+  right: -10%;
   background: var(--orb-2);
-  animation-delay: -4s;
+  animation: orbDrift2 18s ease-in-out infinite;
 }
 
 .hero__orb--3 {
-  width: 200px;
-  height: 200px;
-  bottom: 10%;
-  left: 35%;
+  width: 240px;
+  height: 240px;
+  bottom: 5%;
+  left: 30%;
   background: var(--orb-3);
-  animation-delay: -8s;
+  animation: orbDrift3 16s ease-in-out infinite;
 }
 
-@keyframes orbFloat {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(24px, -18px) scale(1.08); }
+@keyframes meshRotate {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.05); }
+}
+
+@keyframes orbDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(50px, -35px) scale(1.12); }
+  50% { transform: translate(20px, 25px) scale(0.92); }
+  75% { transform: translate(-30px, -15px) scale(1.06); }
+}
+
+@keyframes orbDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-45px, 30px) scale(1.08); }
+  66% { transform: translate(35px, -25px) scale(0.94); }
+}
+
+@keyframes orbDrift3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40% { transform: translate(40px, 20px) scale(1.1); }
+  70% { transform: translate(-25px, -30px) scale(0.96); }
 }
 
 @keyframes gradientShift {
-  0% { transform: scale(1) translate(0, 0); }
-  100% { transform: scale(1.08) translate(-2%, 2%); }
+  0% { transform: scale(1) translate(0, 0); opacity: 1; }
+  50% { transform: scale(1.1) translate(-3%, 2%); opacity: 0.92; }
+  100% { transform: scale(1.05) translate(2%, -2%); opacity: 1; }
+}
+
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to { background-position: 56px 56px; }
 }
 
 @keyframes particleDrift {
   from { background-position: 0 0; }
   to { background-position: 48px 48px; }
+}
+
+@keyframes beamSweep {
+  0%, 100% { transform: rotate(-18deg) translateX(-15%); opacity: calc(var(--beam-opacity) * 0.4); }
+  50% { transform: rotate(-18deg) translateX(15%); opacity: var(--beam-opacity); }
 }
 
 .hero__inner {
@@ -491,13 +611,17 @@ ul {
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--bg-muted);
+  filter: grayscale(100%) contrast(1.1);
 }
 
-.about__photo img {
+.about__photo img,
+.about__photo-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.05);
+  display: block;
+  filter: grayscale(100%) contrast(1.1) brightness(0.95);
+  -webkit-filter: grayscale(100%) contrast(1.1) brightness(0.95);
 }
 
 .about__photo-fallback {
@@ -598,6 +722,36 @@ ul {
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s, background-color var(--transition), border-color 0.35s;
   position: relative;
   overflow: hidden;
+}
+
+.project-flip.project-card {
+  padding: 0;
+  overflow: visible;
+}
+
+.project-flip__front.project-card__surface {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.5rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-sizing: border-box;
+}
+
+.project-flip.project-card:hover {
+  transform: none;
+}
+
+.project-flip.project-card.is-flipped:hover {
+  transform: none;
+}
+
+.project-flip.project-card:hover .project-flip__front.project-card__surface {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+  border-color: rgba(45, 212, 191, 0.35);
 }
 
 .project-card::before {
@@ -878,7 +1032,7 @@ ul {
 .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.26s; }
 .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.33s; }
 
-/* Résumé page — clean document layout (normal body font throughout) */
+/* Resume page — clean document layout (normal body font throughout) */
 .page-resume {
   background: var(--bg);
 }
@@ -1086,5 +1240,8 @@ ul {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+  .hero__canvas {
+    display: none;
   }
 }
